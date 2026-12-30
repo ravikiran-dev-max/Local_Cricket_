@@ -1,0 +1,12 @@
+node_modules/
+.env
+backend/.env
+frontend/.env
+frontend/dist/
+backend/uploads/avatars/*
+backend/uploads/stats/*
+backend/uploads/complaints/*
+backend/uploads/verifications/*
+!backend/uploads/**/.gitkeep
+*.log
+.DS_Store

@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: local-cricket-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix backend
+    startCommand: npm start --prefix backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_FRONTEND
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: ALLOW_VERCEL_ORIGINS
+        value: "true"
+      - key: ALLOW_DEV_OTP
+        value: "true"
+      - key: ALLOW_OTP_FALLBACK_ON_ERROR
+        value: "false"
+      - key: PORT
+        value: "5000"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: ADMIN_PHONE
+        value: "7893124358"
+      - key: ADMIN_DEFAULT_COUNTRY_CODE
+        value: "+91"
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_VERIFY_SERVICE_SID
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false
+      - key: FAST2SMS_API_KEY
+        sync: false
+      - key: FAST2SMS_ROUTE
+        value: q
